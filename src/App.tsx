@@ -15,6 +15,8 @@ import SecretMessageStage from './stages/SecretMessageStage/SecretMessageStage'
 import FinalStage from './stages/FinalStage/FinalStage'
 import { useProgress } from './hooks/useProgress'
 import { useMusic } from './hooks/useMusic'
+import Magic from './components/Magic'
+import CatchStage from './stages/CatchStage/CatchStage'
 import './App.css'
 
 const wrongMessages = [
@@ -60,7 +62,7 @@ function Login({ onSuccess, onMusicStart }: { onSuccess: () => void; onMusicStar
 function App() {
   const { state, setUnlocked, setStage, reset } = useProgress()
   const music = useMusic()
-  const next = () => setStage(Math.min(state.stage + 1, 10))
+  const next = () => setStage(Math.min(state.stage + 1, 11))
   const back = () => setStage(Math.max(state.stage - 1, 1))
   const onUnlocked = () => { setUnlocked(true); setStage(state.stage || 1) }
   const replay = () => { reset(); window.setTimeout(() => setStage(1), 30) }
@@ -69,19 +71,21 @@ function App() {
   const stageViews: Record<number, ReactNode> = {
     1: <WelcomeStage onNext={next} />,
     2: <CountdownStage onNext={next} />,
-    3: <GiftsStage onNext={next} />,
-    4: <QuizStage onNext={next} />,
-    5: <GiftSelectionStage onNext={next} />,
-    6: <MemoryStage onNext={next} />,
-    7: <WheelStage onNext={next} />,
-    8: <WishesStage onNext={next} />,
-    9: <SecretMessageStage onNext={next} />,
-    10: <FinalStage onReplay={replay} />,
+    3: <CatchStage onNext={next} />,
+    4: <GiftsStage onNext={next} />,
+    5: <QuizStage onNext={next} />,
+    6: <GiftSelectionStage onNext={next} />,
+    7: <MemoryStage onNext={next} />,
+    8: <WheelStage onNext={next} />,
+    9: <WishesStage onNext={next} />,
+    10: <SecretMessageStage onNext={next} />,
+    11: <FinalStage onReplay={replay} />,
   }
 
   return (
     <div className="experience">
-      <Background hearts={state.unlocked && stageIndex !== 10} fireworks={state.unlocked && (stageIndex === 2 || stageIndex === 10)} />
+      <Magic />
+      <Background hearts={state.unlocked && stageIndex !== 11} fireworks={state.unlocked && (stageIndex === 2 || stageIndex === 11)} />
       {state.unlocked ? (
         <>
           <ProgressBar stage={stageIndex} onBack={back} />

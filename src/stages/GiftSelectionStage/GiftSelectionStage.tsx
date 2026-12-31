@@ -14,7 +14,7 @@ export default function GiftSelectionStage({ onNext }: { onNext: () => void }) {
         {selectionGifts.map((gift, i) => <motion.button key={gift.title} className={`selection-gift ${opened.includes(i) ? 'opened' : ''}`} onClick={() => open(i)} whileTap={{ scale: .97 }}><span className="gift-icon">{gift.icon}</span><strong>{gift.title}</strong><small>{opened.includes(i) ? 'انفتحت' : 'اضغطي للفتح'}</small></motion.button>)}
       </div>
       <AnimatePresence>{active !== null && <motion.div className="gift-modal" initial={{ opacity: 0, scale: .92, y: 15 }} animate={{ opacity: 1, scale: 1, y: 0 }}><button className="modal-close" onClick={() => setActive(null)}>×</button><span className="modal-icon">{selectionGifts[active].icon}</span><h2>{selectionGifts[active].title}</h2><p>{selectionGifts[active].message}</p></motion.div>}</AnimatePresence>
-      {opened.length === 3 && <button className="primary-button" onClick={onNext}>الهدية رقم الجاية هو لغز الذكرى 🧠</button>}
+      {opened.length === 3 && <button className="primary-button" onClick={onNext}>هسه لعبة الذاكرة 🧠</button>}
     </StageFrame>
   )
 }

@@ -1,3 +1,4 @@
+import { Confetti } from '../../components/Magic'
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import StageFrame from '../../components/StageFrame'
@@ -11,9 +12,10 @@ export default function WishesStage({ onNext }: { onNext: () => void }) {
   return (
     <StageFrame wide>
       <div className="wishes-sky">
-        <div className="stage-heading"><p className="stage-kicker">سماء الأمنية</p><h1>اكتشفي النجوم الستة</h1></div>
+        <div className="stage-heading"><p className="stage-kicker">سماء الأمنية</p><h1>اكتشفي النجوم {found.length}/6</h1></div>
         {wishes.map((_, i) => <button key={i} className={`wish-star ${found.includes(i) ? 'found' : ''}`} style={{ left: `${positions[i][0]}%`, top: `${positions[i][1]}%` }} onClick={() => open(i)} aria-label={`نجمة أمنية ${i + 1}`}>✦</button>)}
         <AnimatePresence>{active !== null && <motion.div className="wish-popup" initial={{ opacity: 0, y: 15, scale: .95 }} animate={{ opacity: 1, y: 0, scale: 1 }}><button onClick={() => setActive(null)}>×</button><p>{wishes[active]}</p></motion.div>}</AnimatePresence>
+        {found.length === 6 && <Confetti />}
         {found.length === 6 && <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="primary-button wishes-next" onClick={onNext}>بقت شغلة وحدة… 💌</motion.button>}
       </div>
     </StageFrame>

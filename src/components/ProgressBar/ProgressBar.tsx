@@ -4,10 +4,10 @@ export default function ProgressBar({ stage, onBack }: { stage: number; onBack: 
   return (
     <div className="progress-wrap">
       <button className="back-btn" onClick={onBack} disabled={stage <= 1} aria-label="المرحلة السابقة">←</button>
-      <div className="progress-track" aria-label={`التقدم ${stage} من 10`}>
-        <motion.div className="progress-fill" animate={{ width: `${stage * 10}%` }} transition={{ duration: .7 }} />
+      <div className="progress-track" aria-label={`التقدم ${stage} من 11`}>
+        <motion.div className="progress-fill" animate={{ width: `${stage / 11 * 100}%` }} transition={{ duration: .7 }} />
       </div>
-      <span className="progress-number">{stage}/10</span>
+      <span className="progress-number">{stage}/11</span>
     </div>
   )
 }

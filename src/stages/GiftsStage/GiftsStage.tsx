@@ -1,3 +1,4 @@
+import { Confetti } from '../../components/Magic'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import StageFrame from '../../components/StageFrame'
@@ -19,7 +20,8 @@ export default function GiftsStage({ onNext }: { onNext: () => void }) {
           </motion.button>
         ))}
       </div>
-      {opened.length === 3 && <motion.button initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="primary-button" onClick={onNext}>المرحلة الجاية دا تستناني</motion.button>}
+      {opened.length === 3 && <Confetti />}
+      {opened.length === 3 && <motion.button initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="primary-button" onClick={onNext}>يلا للمرحلة الجاية ✨</motion.button>}
     </StageFrame>
   )
 }

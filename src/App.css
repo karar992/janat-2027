@@ -34,3 +34,21 @@
 @media(max-width:380px){.music-player{right:8px;bottom:8px;width:224px;padding:8px}.music-player-heading small{font-size:10px}.stage{padding-inline:10px}.gift-grid,.selection-grid{gap:6px}.surprise-box{height:175px}.box-message{left:6px;right:6px;padding:10px;font-size:12px}}
 @media(max-width:700px) and (max-height:740px){.stage{padding-bottom:275px}.welcome-card{padding:20px 16px}.welcome-card h1{margin:8px 0;font-size:26px;line-height:1.2}.welcome-card .story-text{font-size:15px;line-height:1.5}.welcome-card .ready-line{margin:12px}.experience:has(.login-screen) .music-player{position:relative;inset:auto;margin:0 auto 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.spark,.rain{position:fixed;z-index:60;pointer-events:none;font-style:normal;font-size:16px;animation:spark .8s ease-out forwards}
+.rain{font-size:22px;animation:rain 2.6s linear both}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+@keyframes rain{to{transform:translate(var(--dx),108vh) rotate(360deg);opacity:.2}}
+.signature{position:fixed;z-index:34;left:10px;bottom:12px;margin:0;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#ffdbe9;background:rgba(28,17,52,.8);pointer-events:none}
+.catch-wrap{text-align:center;width:min(520px,92vw)}
+.catch-area{position:relative;height:42svh;overflow:hidden;margin:16px 0;border-radius:28px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05)}
+.catch-area button{position:absolute;border:0;background:none;padding:6px;font-size:38px;cursor:pointer;animation:fall 3.4s linear forwards;touch-action:manipulation}
+@keyframes fall{from{top:-60px}to{top:100%}}
+.luck-wheel .wheel-label{inset:0;width:auto;height:auto;margin:0;padding-top:9%;text-align:center;font-size:28px}
+.glass-card,.wheel-result,.secret-letter{box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 34px rgba(246,201,220,.18)}
+.primary-button{animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 28px rgba(246,201,220,.65)}}
+.primary-button:active,.quiz-options button:active{transform:scale(.95)}
+.quiz-options button.selected{background:linear-gradient(135deg,#f6c9dc,#ead5ff);color:#2d183d;transform:scale(1.03)}
+.gift-icon{display:inline-block}
+.selection-gift:not(.opened) .gift-icon,.envelope:not(.open){animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -8px}}

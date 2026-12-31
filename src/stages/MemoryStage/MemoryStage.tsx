@@ -1,3 +1,4 @@
+import { Confetti } from '../../components/Magic'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import StageFrame from '../../components/StageFrame'
@@ -33,10 +34,10 @@ export default function MemoryStage({ onNext }: { onNext: () => void }) {
   return (
     <StageFrame>
       <div className="memory-wrap">
-        <div className="stage-heading"><p className="stage-kicker">لعبة الذاكرة</p><h1>لايختين الكروت المتطابقة</h1></div>
+        <div className="stage-heading"><p className="stage-kicker">لعبة الذاكرة</p><h1>لگي الكروت المتشابهة</h1></div>
         <div className="memory-score">المحاولات: <strong>{attempts}</strong></div>
         <div className="memory-grid">{cards.map(card => <motion.button key={card.id} className={`memory-card ${card.open || card.matched ? 'open' : ''}`} onClick={() => click(card.id)} whileTap={{ scale: .92 }}><span className="card-back">✦</span><span className="card-face">{card.symbol}</span></motion.button>)}</div>
-        {matchedCount === 8 && <motion.div className="memory-success" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}><p>ثقة ذاكرة جنات! ما جات أي بطاقة تهربج 😂✨</p><button className="primary-button" onClick={onNext}>نلف عجلة الحظ 🎡</button></motion.div>}
+        {matchedCount === 8 && <motion.div className="memory-success" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}><Confetti /><p>ذاكرة جنات خرافية! ولا كارت گدر يهرب منج 😂✨</p><button className="primary-button" onClick={onNext}>نلف عجلة الحظ 🎡</button></motion.div>}
       </div>
     </StageFrame>
   )

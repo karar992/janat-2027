@@ -12,7 +12,7 @@ export default function QuizStage({ onNext }: { onNext: () => void }) {
     if (index === questions.length - 1) setDone(true)
     else { setIndex(v => v + 1); setSelected(null) }
   }
-  if (done) return <StageFrame><div className="glass-card celebration-card"><div className="big-emoji">🏆</div><h1>النتيجة: جنات خرافية 2027!</h1><p>كل إجابة أثبتت إن هالسنة راح يكون إلها طابع خاص جداً… طابعج أنتِ 😂❤️</p><button className="primary-button" onClick={onNext}>نختار هدية الجاية 🎁</button></div></StageFrame>
+  if (done) return <StageFrame><div className="glass-card celebration-card"><div className="big-emoji">🏆</div><h1>النتيجة: جنات خرافية 2027!</h1><p>كل إجابة أثبتت إن هالسنة راح يكون إلها طابع خاص جداً… طابعج أنتِ 😂❤️</p><button className="primary-button" onClick={onNext}>نختار هديتج 🎁</button></div></StageFrame>
   const item = questions[index]
   return (
     <StageFrame>

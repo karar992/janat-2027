@@ -1,3 +1,4 @@
+import { Confetti } from '../../components/Magic'
 import { useEffect, useState } from 'react'
 import StageFrame from '../../components/StageFrame'
 
@@ -15,6 +16,7 @@ export default function CountdownStage({ onNext }: { onNext: () => void }) {
   return (
     <StageFrame>
       <div className="countdown-wrap">
+        {time.arrived && <Confetti />}
         {time.arrived ? <h1 className="arrived">وصلنا لـ 2027!<br />سنة جديدة سعيدة يا جنات ❤️</h1> :
           <>
             <p className="stage-kicker">حسب توقيت العراق</p>

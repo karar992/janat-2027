@@ -24,7 +24,7 @@ const wrongMessages = [
   'قريبة! بس الإبهار يحتاج الرمز الصح ✨',
 ]
 
-function Login({ onSuccess }: { onSuccess: () => void }) {
+function Login({ onSuccess, onMusicStart }: { onSuccess: () => void; onMusicStart: () => void }) {
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
   const [opening, setOpening] = useState(false)
@@ -34,6 +34,7 @@ function Login({ onSuccess }: { onSuccess: () => void }) {
     if (normalized === '266') {
       setError('')
       setOpening(true)
+      onMusicStart()
       window.setTimeout(onSuccess, 2100)
     } else setError(wrongMessages[Math.floor(Math.random() * wrongMessages.length)])
   }
@@ -61,10 +62,8 @@ function App() {
   const music = useMusic()
   const next = () => setStage(Math.min(state.stage + 1, 10))
   const back = () => setStage(Math.max(state.stage - 1, 1))
-  const onUnlocked = () => { setUnlocked(true); setStage(state.stage || 1); music.play() }
+  const onUnlocked = () => { setUnlocked(true); setStage(state.stage || 1) }
   const replay = () => { reset(); window.setTimeout(() => setStage(1), 30) }
-
-  if (!state.unlocked) return <Login onSuccess={onUnlocked} />
 
   const stageIndex = state.stage || 1
   const stageViews: Record<number, ReactNode> = {
@@ -82,11 +81,14 @@ function App() {
 
   return (
     <div className="experience">
-      <Background hearts={stageIndex !== 10} fireworks={stageIndex === 2 || stageIndex === 10} />
-      <ProgressBar stage={stageIndex} onBack={back} />
-      <MusicPlayer playing={music.playing} volume={music.volume} muted={music.muted} onToggle={music.toggle} onVolume={music.changeVolume} onMute={music.toggleMute} />
-      {!music.playing && music.ready && <button className="manual-music" onClick={music.play}>تشغيل الأغنية ▶</button>}
-      <AnimatePresence mode="wait"><motion.div key={stageIndex} className="stage-shell">{stageViews[stageIndex]}</motion.div></AnimatePresence>
+      <Background hearts={state.unlocked && stageIndex !== 10} fireworks={state.unlocked && (stageIndex === 2 || stageIndex === 10)} />
+      {state.unlocked ? (
+        <>
+          <ProgressBar stage={stageIndex} onBack={back} />
+          <AnimatePresence mode="wait"><motion.div key={stageIndex} className="stage-shell">{stageViews[stageIndex]}</motion.div></AnimatePresence>
+        </>
+      ) : <Login onSuccess={onUnlocked} onMusicStart={music.play} />}
+      <MusicPlayer compact={state.unlocked} ready={music.ready} playing={music.playing} volume={music.volume} muted={music.muted} status={music.status} songUrl={music.songUrl} onToggle={music.toggle} onVolume={music.changeVolume} onMute={music.toggleMute} />
     </div>
   )
 }
